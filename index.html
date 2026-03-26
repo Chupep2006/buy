@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформление билетов - Театр Харита</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Open+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: linear-gradient(135deg, #0a0a0a 0%, #121212 100%);
+            font-family: 'Open Sans', sans-serif;
+            color: #F5E6D3;
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Навигация */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 25px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .logo h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2.5rem;
+            color: #F5E6D3;
+        }
+
+        .logo p {
+            font-size: 0.9rem;
+            letter-spacing: 4px;
+            color: #B78C4B;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .nav-links a {
+            color: #F5E6D3;
+            text-decoration: none;
+            position: relative;
+            transition: color 0.3s;
+        }
+
+        .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -5px;
+            left: 0;
+            width: 0;
+            height: 1px;
+            background: #B78C4B;
+            transition: width 0.3s;
+        }
+
+        .nav-links a:hover {
+            color: #B78C4B;
+        }
+
+        .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .breadcrumbs {
+            padding: 30px 0 20px;
+            color: rgba(245, 230, 211, 0.6);
+        }
+
+        .breadcrumbs a {
+            color: #B78C4B;
+            text-decoration: none;
+        }
+
+        /* Основной контент */
+        .booking-container {
+            display: grid;
+            grid-template-columns: 1fr 400px;
+            gap: 40px;
+            margin: 30px 0 60px;
+        }
+
+        @media (max-width: 968px) {
+            .booking-container {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Левая часть - выбор мест */
+        .hall-section {
+            background: #1D1D1D;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .performance-info {
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .performance-info h2 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 2rem;
+            margin-bottom: 15px;
+        }
+
+        .performance-details {
+            display: flex;
+            gap: 30px;
+            flex-wrap: wrap;
+        }
+
+        .detail-item {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: #B78C4B;
+        }
+
+        /* Схема зала */
+        .hall-scheme {
+            overflow-x: auto;
+            padding: 20px 0;
+        }
+
+        .scene {
+            text-align: center;
+            margin-bottom: 40px;
+            position: relative;
+        }
+
+        .scene-stage {
+            background: linear-gradient(135deg, #8B5A2B, #B78C4B);
+            padding: 15px;
+            border-radius: 10px;
+            display: inline-block;
+            width: 80%;
+            text-align: center;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: #121212;
+        }
+
+        .sector {
+            margin-bottom: 40px;
+        }
+
+        .sector-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.5rem;
+            color: #B78C4B;
+            margin-bottom: 15px;
+            padding-left: 10px;
+            border-left: 3px solid #B78C4B;
+        }
+
+        .seats-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .row {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .row-label {
+            width: 50px;
+            font-weight: 600;
+            color: #B78C4B;
+        }
+
+        .seats {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .seat {
+            width: 45px;
+            height: 45px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #2a2a2a;
+            border: 1px solid rgba(183, 140, 75, 0.3);
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        .seat:hover:not(.occupied):not(.selected) {
+            background: rgba(183, 140, 75, 0.3);
+            transform: scale(1.05);
+        }
+
+        .seat.selected {
+            background: #B78C4B;
+            color: #121212;
+            border-color: #B78C4B;
+        }
+
+        .seat.occupied {
+            background: #3a2a1a;
+            border-color: #5a3a2a;
+            color: #6a4a2a;
+            cursor: not-allowed;
+            opacity: 0.5;
+        }
+
+        .seat.luxury {
+            background: linear-gradient(135deg, #4a3a2a, #3a2a1a);
+            border-color: #B78C4B;
+        }
+
+        .seat.luxury.selected {
+            background: #B78C4B;
+        }
+
+        /* Легенда */
+        .legend {
+            display: flex;
+            gap: 25px;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(183, 140, 75, 0.2);
+            flex-wrap: wrap;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .legend-color {
+            width: 30px;
+            height: 30px;
+            border-radius: 6px;
+        }
+
+        /* Правая часть - оформление */
+        .order-section {
+            background: #1D1D1D;
+            border-radius: 20px;
+            padding: 30px;
+            border: 1px solid rgba(183, 140, 75, 0.2);
+            height: fit-content;
+            position: sticky;
+            top: 20px;
+        }
+
+        .order-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 1.8rem;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid rgba(183, 140, 75, 0.2);
+        }
+
+        .selected-seats {
+            margin-bottom: 25px;
+        }
+
+        .selected-seats h3 {
+            font-size: 1.1rem;
+            color: #B78C4B;
+            margin-bottom: 15px;
+        }
+
+        .seats-list {
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .seat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: rgba(183, 140, 75, 0.1);
+            margin-bottom: 8px;
+            border-radius: 8px;
+        }
+
+        .seat-info {
+            display: flex;
+            gap: 15px;
+        }
+
+        .remove-seat {
+            background: none;
+            border: none;
+            color: #ff6b6b;
+            cursor: pointer;
+            font-size: 1.1rem;
+            transition: 0.2s;
+        }
+
+        .remove-seat:hover {
+            transform: scale(1.1);
+        }
+
+        .total-price {
+            margin: 20px 0;
+            padding: 15px;
+            background: rgba(183, 140, 75, 0.15);
+            border-radius: 10px;
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.3rem;
+            font-weight: bold;
+        }
+
+        .total-price span:first-child {
+            color: #B78C4B;
+        }
+
+        .total-price span:last-child {
+            font-size: 1.8rem;
+            color: #F5E6D3;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            color: #B78C4B;
+            font-size: 0.9rem;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px;
+            background: #121212;
+            border: 1px solid rgba(183, 140, 75, 0.3);
+            color: #F5E6D3;
+            border-radius: 8px;
+            font-family: 'Open Sans', sans-serif;
+            transition: 0.2s;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #B78C4B;
+        }
+
+        .btn-pay {
+            width: 100%;
+            padding: 15px;
+            background: #B78C4B;
+            border: none;
+            color: #121212;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            border-radius: 10px;
+            transition: all 0.3s;
+            margin-top: 20px;
+        }
+
+        .btn-pay:hover:not(:disabled) {
+            background: #dba455;
+            transform: translateY(-2px);
+        }
+
+        .btn-pay:disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        /* Модальное окно */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background: #1D1D1D;
+            margin: 10% auto;
+            padding: 40px;
+            width: 90%;
+            max-width: 500px;
+            border-radius: 20px;
+            border: 1px solid #B78C4B;
+            text-align: center;
+        }
+
+        .modal-content i {
+            font-size: 4rem;
+            color: #4caf50;
+            margin-bottom: 20px;
+        }
+
+        .modal-content h2 {
+            font-family: 'Cormorant Garamond', serif;
+            margin-bottom: 15px;
+        }
+
+        .close-modal {
+            margin-top: 25px;
+            padding: 12px 30px;
+            background: #B78C4B;
+            border: none;
+            color: #121212;
+            cursor: pointer;
+            border-radius: 8px;
+            font-weight: bold;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .nav-links {
+                justify-content: center;
+            }
+            
+            .seat {
+                width: 35px;
+                height: 35px;
+                font-size: 0.7rem;
+            }
+            
+            .row-label {
+                width: 40px;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <nav class="navbar">
+            <div class="logo">
+                <h1>Харита</h1>
+                <p>театр оперы и балета</p>
+            </div>
+            <div class="nav-links">
+                <a href="index.html">Главная</a>
+                <a href="afisha.html">Афиша</a>
+                <a href="repertoire.html">Репертуар</a>
+                <a href="lk.html">Личный кабинет</a>
+                <a href="vhod.html">Вход</a>
+            </div>
+        </nav>
+
+        <div class="breadcrumbs">
+            <a href="index.html">Главная</a> / <a href="afisha.html">Афиша</a> / Оформление билетов
+        </div>
+
+        <div class="booking-container">
+            <!-- Левая часть - схема зала -->
+            <div class="hall-section">
+                <div class="performance-info">
+                    <h2>Лебединое озеро</h2>
+                    <div class="performance-details">
+                        <span class="detail-item"><i class="fas fa-calendar"></i> 25 декабря 2024, 19:00</span>
+                        <span class="detail-item"><i class="fas fa-clock"></i> 2 часа 30 мин</span>
+                        <span class="detail-item"><i class="fas fa-map-marker-alt"></i> Основная сцена</span>
+                    </div>
+                </div>
+
+                <div class="hall-scheme">
+                    <div class="scene">
+                        <div class="scene-stage">
+                            <i class="fas fa-microphone-alt"></i> СЦЕНА
+                        </div>
+                    </div>
+
+                    <!-- Сектор Партер -->
+                    <div class="sector">
+                        <div class="sector-title">Партер (от 2500 ₽)</div>
+                        <div class="seats-grid">
+                            <div class="row">
+                                <div class="row-label">Ряд 1</div>
+                                <div class="seats" id="row1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ряд 2</div>
+                                <div class="seats" id="row2"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ряд 3</div>
+                                <div class="seats" id="row3"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ряд 4</div>
+                                <div class="seats" id="row4"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ряд 5</div>
+                                <div class="seats" id="row5"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сектор Ложа -->
+                    <div class="sector">
+                        <div class="sector-title">Ложа (от 3500 ₽)</div>
+                        <div class="seats-grid">
+                            <div class="row">
+                                <div class="row-label">Ложа 1</div>
+                                <div class="seats" id="lodge1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ложа 2</div>
+                                <div class="seats" id="lodge2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Сектор Бельэтаж -->
+                    <div class="sector">
+                        <div class="sector-title">Бельэтаж (от 1800 ₽)</div>
+                        <div class="seats-grid">
+                            <div class="row">
+                                <div class="row-label">Ряд 1</div>
+                                <div class="seats" id="balcony1"></div>
+                            </div>
+                            <div class="row">
+                                <div class="row-label">Ряд 2</div>
+                                <div class="seats" id="balcony2"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Легенда -->
+                    <div class="legend">
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #2a2a2a; border: 1px solid #B78C4B;"></div>
+                            <span>Свободно</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #B78C4B;"></div>
+                            <span>Выбрано</span>
+                        </div>
+                        <div class="legend-item">
+                            <div class="legend-color" style="background: #3a2a1a;"></div>
+                            <span>Занято</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Правая часть - оформление -->
+            <div class="order-section">
+                <div class="order-title">Оформление билетов</div>
+
+                <div class="selected-seats">
+                    <h3><i class="fas fa-ticket-alt"></i> Выбранные места</h3>
+                    <div class="seats-list" id="selectedSeatsList">
+                        <p style="color: #888; text-align: center;">Места не выбраны</p>
+                    </div>
+                </div>
+
+                <div class="total-price">
+                    <span>Итого:</span>
+                    <span id="totalPrice">0 ₽</span>
+                </div>
+
+                <form id="orderForm">
+                    <div class="form-group">
+                        <label><i class="fas fa-user"></i> Ваше имя</label>
+                        <input type="text" id="userName" placeholder="Иван Иванов" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-envelope"></i> Email</label>
+                        <input type="email" id="userEmail" placeholder="ivan@example.com" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-phone"></i> Телефон</label>
+                        <input type="tel" id="userPhone" placeholder="+7 (999) 123-45-67" required>
+                    </div>
+                    <div class="form-group">
+                        <label><i class="fas fa-percent"></i> Промокод</label>
+                        <input type="text" id="promoCode" placeholder="Введите промокод">
+                    </div>
+                </form>
+
+                <button class="btn-pay" id="payBtn" disabled onclick="processPayment()">
+                    <i class="fas fa-credit-card"></i> Оплатить
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Модальное окно успеха -->
+    <div id="successModal" class="modal">
+        <div class="modal-content">
+            <i class="fas fa-check-circle"></i>
+            <h2>Билеты успешно забронированы!</h2>
+            <p>Ссылка на билеты отправлена на вашу почту</p>
+            <button class="close-modal" onclick="closeModal()">Отлично</button>
+        </div>
+    </div>
+
+    <script>
+        // Конфигурация мест
+        const seatPrices = {
+            'row1': 2500, 'row2': 2500, 'row3': 2500, 'row4': 2500, 'row5': 2500,
+            'lodge1': 3500, 'lodge2': 3500,
+            'balcony1': 1800, 'balcony2': 1800
+        };
+
+        // Занятые места (для демонстрации)
+        const occupiedSeats = [
+            'row1_3', 'row1_4', 'row2_7', 'row2_8', 'row3_5', 'row4_2', 'row5_10', 'row5_11',
+            'lodge1_2', 'balcony1_5', 'balcony1_6'
+        ];
+
+        let selectedSeats = [];
+
+        // Генерация мест
+        function generateSeats(rowId, seatCount, rowType) {
+            const container = document.getElementById(rowId);
+            if (!container) return;
+            
+            for (let i = 1; i <= seatCount; i++) {
+                const seat = document.createElement('div');
+                seat.className = 'seat';
+                seat.textContent = i;
+                seat.dataset.row = rowId;
+                seat.dataset.seat = i;
+                seat.dataset.price = seatPrices[rowId];
+                seat.id = `${rowId}_${i}`;
+                
+                if (occupiedSeats.includes(seat.id)) {
+                    seat.classList.add('occupied');
+                }
+                
+                seat.onclick = () => toggleSeat(seat);
+                container.appendChild(seat);
+            }
+        }
+
+        // Переключение выбора места
+        function toggleSeat(seat) {
+            if (seat.classList.contains('occupied')) return;
+            
+            if (seat.classList.contains('selected')) {
+                // Убрать из выбранных
+                seat.classList.remove('selected');
+                selectedSeats = selectedSeats.filter(s => s.id !== seat.id);
+            } else {
+                // Добавить в выбранные
+                seat.classList.add('selected');
+                selectedSeats.push({
+                    id: seat.id,
+                    row: seat.dataset.row,
+                    seat: seat.dataset.seat,
+                    price: parseInt(seat.dataset.price)
+                });
+            }
+            
+            updateSelectedSeatsList();
+            updateTotalPrice();
+            updatePayButton();
+        }
+
+        // Обновить список выбранных мест
+        function updateSelectedSeatsList() {
+            const container = document.getElementById('selectedSeatsList');
+            
+            if (selectedSeats.length === 0) {
+                container.innerHTML = '<p style="color: #888; text-align: center;">Места не выбраны</p>';
+                return;
+            }
+            
+            container.innerHTML = '';
+            selectedSeats.forEach((seat, index) => {
+                const rowName = getRowDisplayName(seat.row);
+                const seatItem = document.createElement('div');
+                seatItem.className = 'seat-item';
+                seatItem.innerHTML = `
+                    <div class="seat-info">
+                        <span><strong>${rowName}</strong></span>
+                        <span>Ряд ${seat.row.replace(/\D/g, '')}</span>
+                        <span>Место ${seat.seat}</span>
+                        <span>${seat.price} ₽</span>
+                    </div>
+                    <button class="remove-seat" onclick="removeSeat(${index})">
+                        <i class="fas fa-times"></i>
+                    </button>
+                `;
+                container.appendChild(seatItem);
+            });
+        }
+
+        // Получить название ряда
+        function getRowDisplayName(rowId) {
+            const names = {
+                'row1': 'Партер', 'row2': 'Партер', 'row3': 'Партер', 'row4': 'Партер', 'row5': 'Партер',
+                'lodge1': 'Ложа', 'lodge2': 'Ложа',
+                'balcony1': 'Бельэтаж', 'balcony2': 'Бельэтаж'
+            };
+            return names[rowId] || rowId;
+        }
+
+        // Удалить место
+        function removeSeat(index) {
+            const seat = selectedSeats[index];
+            const seatElement = document.getElementById(seat.id);
+            if (seatElement) {
+                seatElement.classList.remove('selected');
+            }
+            selectedSeats.splice(index, 1);
+            updateSelectedSeatsList();
+            updateTotalPrice();
+            updatePayButton();
+        }
+
+        // Обновить итоговую сумму
+        function updateTotalPrice() {
+            const total = selectedSeats.reduce((sum, seat) => sum + seat.price, 0);
+            document.getElementById('totalPrice').textContent = total.toLocaleString() + ' ₽';
+        }
+
+        // Обновить кнопку оплаты
+        function updatePayButton() {
+            const payBtn = document.getElementById('payBtn');
+            payBtn.disabled = selectedSeats.length === 0;
+        }
+
+        // Обработка оплаты
+        function processPayment() {
+            if (selectedSeats.length === 0) {
+                alert('Пожалуйста, выберите места');
+                return;
+            }
+            
+            const name = document.getElementById('userName').value;
+            const email = document.getElementById('userEmail').value;
+            const phone = document.getElementById('userPhone').value;
+            
+            if (!name || !email || !phone) {
+                alert('Пожалуйста, заполните все поля формы');
+                return;
+            }
+            
+            // Показать модальное окно успеха
+            document.getElementById('successModal').style.display = 'block';
+            
+            // Здесь можно добавить отправку данных на сервер
+            console.log('Заказ оформлен:', {
+                seats: selectedSeats,
+                total: selectedSeats.reduce((sum, s) => sum + s.price, 0),
+                customer: { name, email, phone }
+            });
+        }
+
+        // Закрыть модальное окно
+        function closeModal() {
+            document.getElementById('successModal').style.display = 'none';
+            // Сброс формы и выбранных мест
+            selectedSeats = [];
+            updateSelectedSeatsList();
+            updateTotalPrice();
+            updatePayButton();
+            document.getElementById('orderForm').reset();
+            // Очистить выделение мест
+            document.querySelectorAll('.seat.selected').forEach(seat => {
+                seat.classList.remove('selected');
+            });
+        }
+
+        // Инициализация мест
+        function initSeats() {
+            generateSeats('row1', 12, 'parterre');
+            generateSeats('row2', 12, 'parterre');
+            generateSeats('row3', 12, 'parterre');
+            generateSeats('row4', 12, 'parterre');
+            generateSeats('row5', 12, 'parterre');
+            generateSeats('lodge1', 6, 'lodge');
+            generateSeats('lodge2', 6, 'lodge');
+            generateSeats('balcony1', 10, 'balcony');
+            generateSeats('balcony2', 10, 'balcony');
+        }
+
+        // Запуск при загрузке
+        document.addEventListener('DOMContentLoaded', initSeats);
+    </script>
+</body>
+</html>
